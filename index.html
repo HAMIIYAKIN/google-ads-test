@@ -5,11 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hami YAKIN - Test Mağazası</title>
 
-   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M6BCV9PZ"></script>
+ <!-- Google Consent Mode v2 -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  function loadGoogleTag() {
+    if (window.googleTagLoaded) return;
+
+    window.googleTagLoaded = true;
+
+    gtag('consent', 'update', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'denied'
+    });
+
+    gtag('js', new Date());
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M6BCV9PZ';
+    document.head.appendChild(script);
+  }
+
+  if (localStorage.getItem('cookieConsent') === 'accepted') {
+    loadGoogleTag();
+  }
 </script>
     <style>
         body {
@@ -72,6 +105,68 @@
         Bu site eğitim amaçlıdır.
         Gerçek satış ve ödeme yapılmamaktadır.
     </footer>
+<div id="cookieBanner" style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #172554;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    z-index: 9999;
+    display: none;
+">
+    <h3>Çerez Tercihleriniz</h3>
 
+    <p>
+        Bu eğitim sitesinde Google Ads reklam ölçümü
+        ve yeniden pazarlama amacıyla çerezler kullanılabilir.
+        Kabul etmek veya reddetmek sizin tercihinizdir.
+    </p>
+
+    <button onclick="acceptCookies()">
+        Kabul Et
+    </button>
+
+    <button onclick="rejectCookies()">
+        Reddet
+    </button>
+</div>
+
+<button onclick="changeCookiePreferences()">
+    Çerez Tercihlerimi Değiştir
+</button>
+
+<script>
+  const banner = document.getElementById('cookieBanner');
+
+  if (!localStorage.getItem('cookieConsent')) {
+    banner.style.display = 'block';
+  }
+
+  function acceptCookies() {
+    localStorage.setItem('cookieConsent', 'accepted');
+    banner.style.display = 'none';
+    loadGoogleTag();
+  }
+
+  function rejectCookies() {
+    localStorage.setItem('cookieConsent', 'rejected');
+
+    gtag('consent', 'update', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+
+    location.reload();
+  }
+
+  function changeCookiePreferences() {
+    banner.style.display = 'block';
+  }
+</script>
 </body>
 </html>
